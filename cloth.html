@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Shirt Store - Brand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for filter area */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #a1a1aa;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f4f4f5;
+        }
+        /* Keep the product images uniform */
+        .product-image-wrapper {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+            .product-image-wrapper img {
+                object-fit: contain;
+                width: 100%;
+                height: 100%;
+                border-radius: 0.5rem;
+            }
+        /* Heart favorite icon toggle style */
+        .favorite-icon {
+            cursor: pointer;
+            transition: color 0.25s ease;
+        }
+
+            .favorite-icon.favorited {
+                color: #e02424;
+            }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    <!-- Header -->
+    <header class="border-b border-gray-300">
+        <div class="max-w-screen-xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-blue-500 font-semibold text-lg cursor-pointer select-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                </svg>
+                Brand
+            </div>
+            <form action="listing.html" method="get" class="flex grow max-w-xl border border-blue-500 rounded overflow-hidden shadow-sm focus-within:shadow focus-within:ring-2 ring-blue-500">
+                <input type="text"
+                       placeholder="Search"
+                       class="grow px-3 py-2 font-medium text-gray-700 outline-none"
+                       aria-label="Search" />
+                <select class="border-l border-blue-500 bg-white text-gray-800 font-medium px-3 cursor-pointer outline-none"
+                        onchange="if(this.value) window.location.href=this.value;">
+                    <option value="">All category</option>
+                    <option value="electronics.html">Electronics</option>
+                    <option value="listing.html">Smart phones</option>
+                    <option value="cloth.html">Clothes</option>
+                    <option value="mobile.html">Mobile accessory</option>
+                </select>
+
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white rounded-r px-4 font-semibold transition">
+                    Search
+                </button>
+            </form>
+            <nav class="flex space-x-7 text-gray-500 text-sm md:text-base">
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Photos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-16 7h16" /></svg>Photos
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h2" /></svg>Messages
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Orders">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" /></svg>Orders
+                </a>
+                <a href="cart.html" class="flex items-center hover:text-gray-900 transition-colors" aria-label="My Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="20" cy="21" r="1" /></svg>My Cart
+                </a>
+            </nav>
+        </div>
+        <nav class="max-w-screen-xl mx-auto px-4 flex items-center justify-between text-gray-700 text-sm font-medium">
+            <ul class="flex space-x-5 border-b border-gray-300 pb-2 overflow-x-auto scrollbar-thin">
+                <li><a href="index.html" class="hover:text-blue-600">All category</a></li>
+                <li><a href="#" class="hover:text-blue-600">Hot offers</a></li>
+                <li><a href="#" class="hover:text-blue-600">Gift boxes</a></li>
+                <li><a href="#" class="hover:text-blue-600">Projects</a></li>
+                <li><a href="#" class="hover:text-blue-600">Menu item</a></li>
+            </ul>
+
+            <div class="flex space-x-4 text-xs text-gray-600">
+                <select aria-label="Language" class="border border-gray-300 rounded px-2 py-1 cursor-pointer">
+                    <option selected>English, USD</option>
+                    <option>German, EUR</option>
+                    <option>French, EUR</option>
+                </select>
+
+                <button class="cursor-pointer flex items-center space-x-1">
+                    <span>Ship to</span>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79f1b9b3-0a67-4ac3-90de-1e7d6fdcd1b1.png" alt="Small German flag icon in shipping selector" class="w-5 h-3 object-contain rounded-sm" onerror="this.style.display='none'" />
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-12">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-4 text-gray-500 text-sm">
+            <a href="index.html" class="text-gray-500">Home</a> / Clothing / T-Shirts / Men's T-Shirts
+        </nav>
+
+
+        <div class="flex flex-col lg:flex-row gap-6">
+
+            <!-- Filters Sidebar -->
+            <aside class="w-full lg:w-72 bg-white rounded-md p-5 shadow-sm sticky top-20 self-start max-h-[80vh] overflow-y-auto">
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2 border-gray-200">Filter by</h2>
+
+                <!-- Categories -->
+                <section class="mb-6">
+                    <h3 class="text-lg font-semibold mb-3">Categories</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> T-Shirts</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Polo Shirts</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Tank Tops</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Long Sleeve</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Sweatshirts</label></li>
+                    </ul>
+                </section>
+
+                <!-- Brands -->
+                <section class="mb-6">
+                    <h3 class="text-lg font-semibold mb-3">Brands</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Nike</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Adidas</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Puma</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Levi's</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Under Armour</label></li>
+                    </ul>
+                </section>
+
+                <!-- Features -->
+                <section class="mb-6">
+                    <h3 class="text-lg font-semibold mb-3">Features</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Cotton</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Quick-dry</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Organic</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Slim Fit</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> Graphic Print</label></li>
+                    </ul>
+                </section>
+
+
+
+                <!-- Conditions -->
+                <section class="mb-6">
+                    <h3 class="text-lg font-semibold mb-3">Condition</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="radio" name="condition" class="mr-2" checked /> Any</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="radio" name="condition" class="mr-2" /> New</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="radio" name="condition" class="mr-2" /> Used</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="radio" name="condition" class="mr-2" /> Refurbished</label></li>
+                    </ul>
+                </section>
+
+                <!-- Ratings -->
+                <section>
+                    <h3 class="text-lg font-semibold mb-3">Ratings</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> 5 stars</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> 4 stars & up</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> 3 stars & up</label></li>
+                        <li><label class="inline-flex items-center cursor-pointer"><input type="checkbox" class="mr-2" /> 2 stars & up</label></li>
+                    </ul>
+                </section>
+            </aside>
+
+            <!-- Products List -->
+            <section class="flex-1 bg-white p-5 rounded-md shadow-sm">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-2xl font-semibold">Men's T-Shirts</h2>
+                    <div class="text-sm text-gray-600">Showing 1–7 of 7 results</div>
+                </div>
+
+                <ul class="space-y-5">
+                    <!-- Product 5 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f934890-15a4-4a06-a871-9e7e8627967b.png"
+                                 alt="Casual gray long sleeve T-shirt displayed on neutral background with soft natural light"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Gray Long Sleeve T-Shirt - Cotton Soft</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.0 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(110 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$27.00</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Soft cotton gray long sleeve T-shirt for cooler days, perfect balance of comfort and style.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+
+                            <!-- Add to Cart Button -->
+                            <button onclick="addToCart('Gray Long Sleeve T-Shirt')"
+                                    class="mt-2 inline-block bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+
+                            <!-- Success Message -->
+                            <p id="cart-msg" class="text-green-600 text-sm font-medium mt-2 hidden">Product added to cart successfully!</p>
+                        </div>
+
+                        <button class="favorite-icon ml-4" aria-label="Add Gray Long Sleeve T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+                    <script>
+                        function addToCart(productName) {
+                            const msg = document.getElementById('cart-msg');
+                            msg.classList.remove('hidden');
+                            msg.textContent = `${productName} added to cart successfully!`;
+                            setTimeout(() => {
+                                msg.classList.add('hidden');
+                            }, 3000); // hides the message after 3 seconds
+                        }
+
+                        function toggleFavorite(el) {
+                            el.classList.toggle('text-red-500');
+                        }
+                    </script>
+
+                    <!-- Product 1 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ddb7c27-d3bf-40d6-80c2-94a403514665.png"
+                                 alt="Bright red short sleeve T-shirt folded neatly on a neutral background"
+                                 onerror="this.onerror=null; this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b8a145b7-e2dd-4c8b-b412-19de9b7a31eb.png'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Classic Red T-Shirt - Cotton Blend</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.5 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(120 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$24.99</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Soft cotton blend red T-shirt with a classic fit. Breathable and comfortable for everyday wear.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="add-to-cart-btn mt-2 bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add Classic Red T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+                    <!-- Product 2 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b5a63ea5-4f82-4086-b765-c4e418f25e2b.png"
+                                 alt="Cool blue V-neck T-shirt hanging on wooden hanger with soft light background"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Blue V-Neck T-Shirt - Lightweight</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(85 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$22.00</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Lightweight blue V-neck T-shirt made with quick-dry fabric, ideal for workouts or casual wear.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="add-to-cart-btn mt-2 bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add Blue V-Neck T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+                    <!-- Product 3 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a06d5d1d-7386-45cd-93b0-f47b61680f79.png"
+                                 alt="Stylish black graphic T-shirt with bold text design laid flat on dark wood surface"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Black Graphic T-Shirt - Urban Style</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.7 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(140 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$29.50</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Urban style black T-shirt featuring a stylish graphic print front and breathable cotton fabric.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="add-to-cart-btn mt-2 bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add Black Graphic T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+                    <!-- Product 4 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e504fa76-be79-417d-a35d-56cf54efb34c.png"
+                                 alt="Fresh green sleeveless T-shirt on simple wooden hanger with white background"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Green Sleeveless T-Shirt - Summer Fit</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.3 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(98 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$19.99</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Lightweight green sleeveless T-shirt perfect for summer workouts or casual beach outings.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="add-to-cart-btn mt-2 bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add Green Sleeveless T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+
+
+                    <!-- Product 6 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ba62801c-07e8-4023-a3fb-183ecfa56ffd.png"
+                                 alt="Crisp white graphic T-shirt with subtle black print detail placed on bright white background"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">White Graphic T-Shirt - Streetwear Style</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.6 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(125 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$26.50</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Trendy white T-shirt featuring an edgy black graphic print for streetwear enthusiasts.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="add-to-cart-btn mt-2 bg-blue-600 text-white px-4 py-1.5 rounded hover:bg-blue-700 text-sm transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add White Graphic T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+
+                    <!-- Product 7 -->
+                    <li class="flex bg-white border border-gray-200 rounded-md p-4 items-center space-x-4">
+                        <div class="product-image-wrapper bg-gray-50 p-2 rounded-md shadow-sm">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/025a8fc2-e841-435c-930f-fcd839c0e2b4.png"
+                                 alt="Vibrant yellow slim fit T-shirt styled with rolled sleeves on clean off-white backdrop"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=Image+Unavailable'" />
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold">Yellow Slim Fit T-Shirt - Stretch Fabric</h3>
+                            <div class="text-sm text-yellow-500 flex items-center space-x-1 mt-1" aria-label="4.4 out of 5 stars rating">
+                                <span>★★★★☆</span>
+                                <span class="text-gray-400 text-xs">(90 reviews)</span>
+                            </div>
+                            <div class="text-blue-600 font-semibold mt-1">$28.00</div>
+                            <p class="text-sm text-gray-600 mt-1 max-w-md">
+                                Comfortable slim fit yellow T-shirt with stretch fabric for a tailored look and all-day wear.
+                            </p>
+                            <div class="mt-1 text-green-600 text-sm font-semibold">Free Shipping</div>
+                            <a href="cloth-detail.html" class="text-blue-600 text-sm hover:underline mt-1 inline-block">View details</a>
+                            <button class="bg-blue-600 text-white text-sm font-semibold px-4 py-1 rounded hover:bg-blue-700" onclick="addToCart()">Add to Cart</button>
+                        </div>
+                        <button class="favorite-icon ml-4" aria-label="Add Yellow Slim Fit T-Shirt to favorites" title="Add to favorites" onclick="toggleFavorite(this)">❤</button>
+                    </li>
+                </ul>
+
+                <!-- Newsletter Section -->
+                <div class="bg-blue-100 rounded-lg py-6 mb-8 text-center max-w-screen-xl mx-auto">
+                    <h5 class="font-semibold text-gray-900 mb-2">Subscribe on our newsletter</h5>
+                    <p class="text-sm text-gray-700 mb-2">Get deals, news, and updates delivered to your inbox from around the world.</p>
+                    <form class="max-w-md mx-auto flex gap-2 mt-2">
+                        <input type="email" class="flex-1 px-3 py-2 rounded border border-gray-300 outline-none" placeholder="Your email..." />
+                        <button class="bg-blue-600 text-white px-5 py-2 rounded font-semibold hover:bg-blue-700" type="submit">Subscribe</button>
+                    </form>
+                </div>
+
+                <!-- Footer -->
+                <footer class="bg-gray-50 py-8 border-t border-gray-200">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8 px-4 max-w-screen-xl mx-auto">
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 text-blue-600 font-semibold text-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                                </svg>
+                                Brand
+                            </div>
+                            <div class="text-xs text-gray-500 mb-1">Get all items in one place, fast and easily.</div>
+                        </div>
+                        <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+                            <div>
+                                <div class="font-semibold text-gray-900 mb-2">About</div>
+                                <ul class="space-y-1">
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Contact us</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">About us</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Careers</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 mb-2">Information</div>
+                                <ul class="space-y-1">
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Privacy Policy</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Terms & Conditions</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Returns</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 mb-2">Help</div>
+                                <ul class="space-y-1">
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">FAQs</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Shipping</a></li>
+                                    <li><a href="#" class="text-gray-600 hover:text-blue-600">Order status</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 mb-2">Get our app</div>
+                                <ul class="space-y-1">
+                                    <li>
+                                        <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                            <img src="data:image/webp;base64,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" class="w-6 h-6" alt="App store" /> App Store
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                            <img src="https://th.bing.com/th/id/OIP.oIIivuJqUck0kvnT4fN7FAHaD0?w=318&h=179&c=7&r=0&o=5&pid=1.7" class="w-6 h-6" alt="Google Play" /> Google Play
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+
+
+</body>
+</html>
+

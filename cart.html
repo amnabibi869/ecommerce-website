@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for quantity selector */
+        select::-ms-expand {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-700">
+    <!-- Header -->
+    <header class="bg-white shadow-md py-4">
+        <div class="container mx-auto flex items-center justify-between px-4 md:px-8">
+            <div class="flex items-center space-x-2 text-blue-600 font-semibold text-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" role="img"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 00-8 0v6a4 4 0 008 0V7z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7m0 0H7m5 0h5" /></svg>
+                <span>Brand</span>
+            </div>
+            <nav class="flex space-x-7 text-gray-500 text-sm md:text-base">
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Photos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-16 7h16" /></svg>Photos
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h2" /></svg>Messages
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Orders">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" /></svg>Orders
+                </a>
+                <a href="cart.html" class="flex items-center hover:text-gray-900 transition-colors" aria-label="My Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="20" cy="21" r="1" /></svg>My Cart
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-8 mt-8 space-y-10">
+
+        <!-- Cart section -->
+        <section aria-label="My Cart Items" class="md:flex md:space-x-10">
+            <div class="flex-1 space-y-6">
+                <h2 class="font-semibold text-lg mb-4 md:mb-6">My cart (<span>3</span>)</h2>
+
+                <!-- Cart Item 1 -->
+                <article class="bg-white rounded-lg p-4 shadow-md flex items-center space-x-4">
+                    <div class="w-20 h-20 bg-gray-200 rounded overflow-hidden flex-shrink-0">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f934890-15a4-4a06-a871-9e7e8627967b.png" alt=" T-shirt hanging on wooden hanger with multiple colors"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-gray-900 font-semibold mb-1 text-sm md:text-base">T-shirts with multiple colors, for men and lady</h3>
+                        <p class="text-xs md:text-sm text-gray-500 leading-tight mb-1">
+                            <span>Size:</span> medium, <span>Color:</span> blue, <span>Material:</span> Plastic<br />
+                            <span class="font-semibold">Seller:</span> Ariel Market
+                        </p>
+                        <div class="flex items-center space-x-3 mt-2">
+                            <button class="text-red-600 text-xs bg-red-100 px-3 py-1 rounded hover:bg-red-200 transition">Remove</button>
+                            <button class="text-blue-600 text-xs bg-blue-100 px-3 py-1 rounded hover:bg-blue-200 transition">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="w-24 text-right flex flex-col items-end space-y-2">
+                        <p class="text-gray-900 font-semibold">$78.96</p>
+                        <label for="qty1" class="sr-only">Select quantity</label>
+                        <select id="qty1" aria-label="Select quantity for T-shirt with multiple colors, item 1" class="border border-gray-300 rounded px-2 py-1 text-xs text-gray-900 cursor-pointer" value="1">
+                            <option value="1" selected>Qty: 1</option>
+                            <option value="2">Qty: 2</option>
+                            <option value="3">Qty: 3</option>
+                        </select>
+                    </div>
+                </article>
+
+                <!-- Cart Item 2 -->
+                <article class="bg-white rounded-lg p-4 shadow-md flex items-center space-x-4">
+                    <div class="w-20 h-20 bg-gray-200 rounded overflow-hidden flex-shrink-0">
+                        <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\tech\1.jpg" alt="Latest smartphone model"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-gray-900 font-semibold mb-1 text-sm md:text-base">Latest smartphone model with advanced features</h3>
+                        <p class="text-xs md:text-sm text-gray-500 leading-tight mb-1">
+                            <span>Storage:</span> 128GB, <span>Color:</span> black, <span>Material:</span> Glass<br />
+                            <span class="font-semibold">Seller:</span> Tech Store LLC
+                        </p>
+                        <div class="flex items-center space-x-3 mt-2">
+                            <button class="text-red-600 text-xs bg-red-100 px-3 py-1 rounded hover:bg-red-200 transition">Remove</button>
+                            <button class="text-blue-600 text-xs bg-blue-100 px-3 py-1 rounded hover:bg-blue-200 transition">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="w-24 text-right flex flex-col items-end space-y-2">
+                        <p class="text-gray-900 font-semibold">$699.00</p>
+                        <label for="qty2" class="sr-only">Select quantity</label>
+                        <select id="qty2" aria-label="Select quantity for latest smartphone model, item 2" class="border border-gray-300 rounded px-2 py-1 text-xs text-gray-900 cursor-pointer" value="1">
+                            <option value="1">Qty: 1</option>
+                            <option value="2" selected>Qty: 2</option>
+                            <option value="3">Qty: 3</option>
+                        </select>
+                    </div>
+                </article>
+
+
+                <!-- Cart Item 3 -->
+                <article class="bg-white rounded-lg p-4 shadow-md flex items-center space-x-4">
+                    <div class="w-20 h-20 bg-gray-200 rounded overflow-hidden flex-shrink-0">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/18ad4818-abbe-4b60-ab26-c2da035d9b96.png" alt="Yellow T-shirt on hanger multiple colors"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-gray-900 font-semibold mb-1 text-sm md:text-base">T-shirts with multiple colors, for men and lady</h3>
+                        <p class="text-xs md:text-sm text-gray-500 leading-tight mb-1">
+                            <span>Size:</span> medium, <span>Color:</span> blue, <span>Material:</span> Plastic<br />
+                            <span class="font-semibold">Seller:</span> Ariel Market
+                        </p>
+                        <div class="flex items-center space-x-3 mt-2">
+                            <button class="text-red-600 text-xs bg-red-100 px-3 py-1 rounded hover:bg-red-200 transition">Remove</button>
+                            <button class="text-blue-600 text-xs bg-blue-100 px-3 py-1 rounded hover:bg-blue-200 transition">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="w-24 text-right flex flex-col items-end space-y-2">
+                        <p class="text-gray-900 font-semibold">$170.50</p>
+                        <label for="qty3" class="sr-only">Select quantity</label>
+                        <select id="qty3" aria-label="Select quantity for T-shirt with multiple colors, item 3" class="border border-gray-300 rounded px-2 py-1 text-xs text-gray-900 cursor-pointer" value="1">
+                            <option value="1" selected>Qty: 1</option>
+                            <option value="2">Qty: 2</option>
+                            <option value="3">Qty: 3</option>
+                        </select>
+                    </div>
+                </article>
+
+                <div class="flex justify-between mt-4">
+                    <a href="index.html" class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition">
+                        Back to shop
+                    </a>
+
+                    <button class="text-sm text-blue-600 hover:underline">Remove all</button>
+                </div>
+            </div>
+
+            <!-- Summary and Coupon area -->
+            <aside class="w-full max-w-sm bg-white p-6 rounded-lg shadow-md mt-8 md:mt-0">
+                <form class="mb-6 flex space-x-2">
+                    <input aria-label="Add coupon" type="text" placeholder="Add coupon" class="border border-gray-300 rounded flex-grow px-3 py-2 text-sm" />
+                    <button type="submit" class="text-blue-600 font-semibold text-sm border border-blue-600 rounded px-3 py-2 hover:bg-blue-600 hover:text-white transition">Apply</button>
+                </form>
+
+                <dl class="text-sm text-gray-700 space-y-2">
+                    <div class="flex justify-between">
+                        <dt>Subtotal:</dt>
+                        <dd>$1403.97</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-red-600 font-semibold">Discount:</dt>
+                        <dd class="text-red-600 font-semibold">-$80.00</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-green-600 font-semibold">Tax:</dt>
+                        <dd class="text-green-600 font-semibold">+ $11.60</dd>
+                    </div>
+                    <div class="flex justify-between text-lg font-semibold border-t pt-3 border-gray-300">
+                        <dt>Total:</dt>
+                        <dd>$1357.97</dd>
+                    </div>
+                </dl>
+
+                <button class="mt-6 w-full bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700 transition">Checkout</button>
+
+                <div class="mt-6 flex justify-center space-x-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/57341822-1a5c-42fa-88d9-be61074b4210.png" alt="Visa credit card logo" class="h-6 object-contain" onerror="this.style.backgroundColor='#e2e8f0';" />
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/21f10f71-3f67-4efe-904a-ac27982df0b8.png" alt="Mastercard credit card logo" class="h-6 object-contain" onerror="this.style.backgroundColor='#e2e8f0';" />
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9327db55-01d0-43d8-93e0-d4f2e255f54f.png" alt="American Express credit card logo" class="h-6 object-contain" onerror="this.style.backgroundColor='#e2e8f0';" />
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99e85866-dbb0-4cff-8945-9ed5e0c65436.png" alt="PayPal payment method logo" class="h-6 object-contain" onerror="this.style.backgroundColor='#e2e8f0';" />
+                </div>
+            </aside>
+        </section>
+
+        <!-- Saved for later section -->
+        <section aria-label="Saved for later" class="space-y-6">
+            <h3 class="font-semibold text-lg">Saved for later</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Saved item 1 -->
+                <article class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center space-y-3">
+                    <div class="w-32 h-32 bg-gray-200 rounded overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13ccc1c1-8805-4f6f-ba67-215d410d6ca1.png" alt="GoPro HERO10 4K Action Camera in Black color front side"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="text-center">
+                        <p class="font-semibold text-sm">GoPro HERO10 4K Action Camera - Black</p>
+                        <p class="text-green-600 font-semibold text-sm">$99.50</p>
+                    </div>
+                    <button class="text-blue-600 text-xs bg-blue-100 px-4 py-1 rounded hover:bg-blue-200 transition">Move to cart</button>
+                </article>
+
+                <!-- Saved item 2 -->
+                <article class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center space-y-3">
+                    <div class="w-32 h-32 bg-gray-200 rounded overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c2cda115-027b-4334-a8d0-741c81f6d54d.png" alt="GoPro HERO9 4K Action Camera in Black color front side"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="text-center">
+                        <p class="font-semibold text-sm">GoPro HERO9 4K Action Camera - Black</p>
+                        <p class="text-green-600 font-semibold text-sm">$99.50</p>
+                    </div>
+                    <button class="text-blue-600 text-xs bg-blue-100 px-4 py-1 rounded hover:bg-blue-200 transition">Move to cart</button>
+                </article>
+
+                <!-- Saved item 3 -->
+                <article class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center space-y-3">
+                    <div class="w-32 h-32 bg-gray-200 rounded overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49f4238e-cd7a-4c7b-a873-cb88a9ccccfd.png" alt="Close up of GoPro HERO10 4K Action Camera in Black color"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="text-center">
+                        <p class="font-semibold text-sm">GoPro HERO10 4K Action Camera - Black</p>
+                        <p class="text-green-600 font-semibold text-sm">$99.50</p>
+                    </div>
+                    <button class="text-blue-600 text-xs bg-blue-100 px-4 py-1 rounded hover:bg-blue-200 transition">Move to cart</button>
+                </article>
+
+                <!-- Saved item 4 -->
+                <article class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center space-y-3">
+                    <div class="w-32 h-32 bg-gray-200 rounded overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ea8a1f82-c420-45d4-84e5-f08170fe3ca0.png" alt="MacBook Pro laptop with screen open showing colorful wallpaper"
+                             class="object-cover w-full h-full" onerror="this.style.backgroundColor='#cbd5e1';" />
+                    </div>
+                    <div class="text-center">
+                        <p class="font-semibold text-sm">MacBook Pro</p>
+                        <p class="text-green-600 font-semibold text-sm">$99.50</p>
+                    </div>
+                    <button class="text-blue-600 text-xs bg-blue-100 px-4 py-1 rounded hover:bg-blue-200 transition">Move to cart</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Promo section -->
+        <section class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 flex flex-col md:flex-row justify-between items-center text-white">
+            <div class="mb-4 md:mb-0 font-semibold text-lg max-w-xl">
+                Super discount on more than 100 USD
+                <p class="font-light text-sm mt-1">Have you ever really just write show info</p>
+            </div>
+            <button class="bg-yellow-500 rounded px-6 py-2 font-semibold hover:bg-yellow-600 transition">
+                Shop now
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-20 pt-12 pb-8 text-gray-600">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl space-y-10">
+            <div class="flex flex-col md:flex-row justify-between md:items-start">
+                <div class="mb-10 md:mb-0 md:max-w-xs">
+                    <div class="flex items-center space-x-2 text-blue-600 font-semibold mb-4 text-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" role="img"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 00-8 0v6a4 4 0 008 0V7z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7m0 0H7m5 0h5" /></svg>
+                        <span>Brand</span>
+                    </div>
+                    <p class="text-sm max-w-xs leading-relaxed">
+                        Best information about the company gives here but now lorem ipsum is
+                    </p>
+                    <div class="flex space-x-4 mt-5 text-gray-400 text-lg">
+                        <a href="#" aria-label="Visit Facebook page" class="hover:text-blue-600 transition" title="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.877v-6.987h-2.54v-2.89h2.54v-2.207c0-2.507 1.492-3.89 3.778-3.89 1.095 0 2.238.196 2.238.196v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.879h2.773l-.443 2.889h-2.33v6.987C18.343 21.128 22 16.991 22 12z" /></svg>
+                        </a>
+                        <a href="#" aria-label="Visit Twitter page" class="hover:text-blue-400 transition" title="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 19c-4 0-6-4-6-4a9 9 0 0 0 14-8c0 .3 3 4 3 4a6 6 0 0 1-2 2c3 1 6 2 6 2s-3 1-6 1a8 8 0 0 1-5-1z" /></svg>
+                        </a>
+                        <a href="#" aria-label="Visit LinkedIn page" class="hover:text-blue-700 transition" title="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6zM6 8h4v12H6z" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-10 md:grid-cols-4 flex-grow">
+                    <div>
+                        <h4 class="font-semibold mb-3 text-gray-900">About</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">About Us</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Deals</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Categories</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Blogs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3 text-gray-900">Partnership</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">About Us</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Deals</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Categories</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Blogs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3 text-gray-900">Information</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">Help Center</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Money Refund</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Shipping</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3 text-gray-900">For users</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">Login</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Register</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Settings</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">My Orders</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="font-semibold text-gray-900 mb-2">Get our app</div>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                            <img src="data:image/webp;base64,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" class="w-6 h-6" alt="App store" /> App Store
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                            <img src="https://th.bing.com/th/id/OIP.oIIivuJqUck0kvnT4fN7FAHaD0?w=318&h=179&c=7&r=0&o=5&pid=1.7" class="w-6 h-6" alt="Google Play" /> Google Play
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        </div>
+
+    </footer>
+</body>
+</html>

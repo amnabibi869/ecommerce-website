@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Ecommerce UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for categories */
+        .scrollbar-thin::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background-color: #a5b4fc;
+            border-radius: 3px;
+        }
+        /* Countdown timer style */
+        .countdown-box {
+            background: #4b5563;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 4px 8px;
+            border-radius: 0.375rem;
+            text-align: center;
+            min-width: 42px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <!-- Header Search and Menu -->
+    <header class="border-b border-gray-300">
+        <div class="max-w-screen-xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-blue-500 font-semibold text-lg cursor-pointer select-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                </svg>
+                Brand
+            </div>
+
+            <form action="listing.html" method="get" class="flex grow max-w-xl border border-blue-500 rounded overflow-hidden shadow-sm focus-within:shadow focus-within:ring-2 ring-blue-500">
+                <input type="text"
+                       placeholder="Search"
+                       class="grow px-3 py-2 font-medium text-gray-700 outline-none"
+                       aria-label="Search" />
+                <select class="border-l border-blue-500 bg-white text-gray-800 font-medium px-3 cursor-pointer outline-none"
+                        onchange="if(this.value) window.location.href=this.value;">
+                    <option value="">All category</option>
+                    <option value="electronics.html">Electronics</option>
+                    <option value="listing.html">smart phones</option>
+                    <option value="cloth.html">clothes</option>
+                    <option value="mobile.html">Mobile accessory</option>
+                </select>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white rounded-r px-4 font-semibold transition">
+                    Search
+                </button>
+            </form>
+
+            <nav class="flex space-x-7 text-gray-500 text-sm md:text-base">
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Photos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-16 7h16" /></svg>Photos
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h2" /></svg>Messages
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Orders">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" /></svg>Orders
+                </a>
+                <a href="cart.html" class="flex items-center hover:text-gray-900 transition-colors" aria-label="My Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="20" cy="21" r="1" /></svg>My Cart
+                </a>
+            </nav>
+        </div>
+
+        <nav class="max-w-screen-xl mx-auto px-4 flex items-center justify-between text-gray-700 text-sm font-medium">
+            <ul class="flex space-x-5 border-b border-gray-300 pb-2 overflow-x-auto scrollbar-thin">
+                <li><a href="#" class="hover:text-blue-600">All category</a></li>
+                <li><a href="#" class="hover:text-blue-600">Hot offers</a></li>
+                <li><a href="#" class="hover:text-blue-600">Gift boxes</a></li>
+                <li><a href="#" class="hover:text-blue-600">Projects</a></li>
+                <li><a href="#" class="hover:text-blue-600">Menu item</a></li>
+            </ul>
+
+            <div class="flex space-x-4 text-xs text-gray-600">
+                <select aria-label="Language" class="border border-gray-300 rounded px-2 py-1 cursor-pointer">
+                    <option selected>English, USD</option>
+                    <option>German, EUR</option>
+                    <option>French, EUR</option>
+                </select>
+
+                <button class="cursor-pointer flex items-center space-x-1">
+                    <span>Ship to</span>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79f1b9b3-0a67-4ac3-90de-1e7d6fdcd1b1.png" alt="Small German flag icon in shipping selector" class="w-5 h-3 object-contain rounded-sm" onerror="this.style.display='none'" />
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-screen-xl mx-auto px-4 py-6 grid grid-cols-12 gap-6">
+
+        <!-- Left Sidebar Categories -->
+        <aside class="col-span-2 bg-white rounded shadow p-4 text-sm text-gray-700">
+            <ul class="space-y-2 font-semibold">
+                <li><a href="#" class="block px-3 py-1 rounded bg-blue-100 text-blue-700 select-none cursor-default">Automobiles</a></li>
+                <li><a href="cloth.html" class="block px-3 py-1 rounded hover:bg-gray-200">Clothes and wear</a></li>
+                <li><a href="mobile.html" class="block px-3 py-1 rounded hover:bg-gray-200">Mobile accessory</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">Home interiors</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">Computer and tech</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">Tools, equipments</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">Sports and outdoor</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">Animal and pets</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200"> machinery tools</a></li>
+                <li><a href="#" class="block px-3 py-1 rounded hover:bg-gray-200">More category</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Banner & User Panel -->
+        <section class="col-span-7 bg-white rounded shadow flex flex-col md:flex-row md:gap-6 p-6">
+            <div class="flex-1 bg-gradient-to-tr from-cyan-200 to-teal-300 rounded p-6 flex flex-col justify-center gap-4 min-w-[320px]">
+                <span class="text-gray-700 font-semibold text-lg">Latest trending</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 leading-tight">Electronic items</h2>
+                <button class="w-max bg-white text-teal-800 font-semibold rounded shadow px-6 py-2 hover:bg-teal-50 transition">Learn more</button>
+            </div>
+            <div class="flex flex-col gap-3 min-w-[170px]">
+                <div class="border rounded p-4 text-center">
+                    <p class="text-blue-700 font-semibold">Hi, user let's get stated</p>
+                    <button class="mt-2 w-full text-white bg-blue-600 hover:bg-blue-700 py-2 rounded font-semibold">Join now</button>
+                    <button class="mt-1 w-full bg-white border border-blue-600 text-blue-600 py-2 rounded font-semibold hover:bg-blue-50">Log in</button>
+                </div>
+                <div class="bg-orange-500 text-white rounded p-4 font-semibold text-center cursor-pointer hover:bg-orange-600 transition">
+                    Get US $10 off with a new supplier
+                </div>
+                <div class="bg-teal-400 text-white rounded p-4 font-semibold text-center cursor-pointer hover:bg-teal-500 transition">
+                    Send quotes with supplier preferences
+                </div>
+            </div>
+            <div class="hidden md:block flex-1 aspect-[3/4] relative">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3c9de3c5-5e59-496d-9d2e-e2469c116458.png" alt="Black headphones placed on a mint green tablet with a clean tech background, modern minimalist style" class="rounded shadow object-cover w-full h-full" onerror="this.style.display='none'" />
+            </div>
+        </section>
+
+        <!-- Sidebar Right is not present, so empty space for grid symmetry -->
+        <div class="col-span-3"></div>
+
+        <!-- Deals and Offers Section -->
+        <section class="col-span-12 bg-white rounded shadow p-6 mt-6">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-bold text-gray-700 text-lg">Deals and offers</h3>
+                <div class="text-gray-600 text-xs font-mono flex gap-1 select-none" aria-label="Countdown timer">
+                    <div class="countdown-box">04</div>
+                    <div class="countdown-box">13</div>
+                    <div class="countdown-box">34</div>
+                    <div class="countdown-box">56</div>
+                </div>
+            </div>
+            <div class="grid grid-cols-6 gap-6 text-center text-sm text-gray-600 select-none">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/52fbcc5a-ce5a-4de2-9522-b91f39611763.png" alt="Image of a modern smart watch with black strap on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Smart watches</p>
+                    <p class="text-red-500 font-semibold text-xs">-25%</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5609c1d8-ef0b-4dd4-92a8-f8cb8d7a2b5c.png" alt="Image of an open laptop with bright screen on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Laptops</p>
+                    <p class="text-red-500 font-semibold text-xs">-15%</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e563648-bf31-4a7b-970d-072d3b139916.png" alt="Image of a black GoPro camera on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>GoPro cameras</p>
+                    <p class="text-red-500 font-semibold text-xs">-40%</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15ff1e1b-abd1-4b0c-b364-6ff1ac29f0ba.png" alt="Image of blue and black headphones on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Headphones</p>
+                    <p class="text-red-500 font-semibold text-xs">-25%</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/143b209c-d7ce-4682-ab24-6236ed7dfaed.png" alt="Image of a Canon camera on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Canon cameras</p>
+                    <p class="text-red-500 font-semibold text-xs">-25%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home and Outdoor Section -->
+        <section class="col-span-12 bg-white rounded shadow p-6 mt-6">
+            <h4 class="font-semibold text-yellow-900 bg-yellow-100 px-3 py-1 inline-block rounded mb-3">Home and outdoor</h4>
+            <button class="mb-4 bg-yellow-200 text-yellow-900 px-4 py-2 rounded font-semibold hover:bg-yellow-300 transition">Source now</button>
+            <div class="grid grid-cols-7 gap-4 text-gray-700 text-xs font-normal select-none">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/865f59f6-1094-4544-a087-54f317eaf935.png" alt="Soft beige chair against white wall and wood floor, minimalist Scandinavian style" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Soft chairs</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c2c3177b-9a40-4fad-8924-05c7ad10d406.png" alt="Cozy beige sofa and matching chair on wooden floor with natural lighting" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Sofa & chair</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eba897dd-e83e-45db-b5e7-2b017d95cace.png" alt="Set of clean white kitchen dishes on wooden surface with bright background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Kitchen dishes</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63d83d82-15c4-46b0-a857-52754ca41f84.png" alt="Modern black smart watch with sleek design on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Smart watches</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/88d40563-f325-4f30-b673-1f17a259be07.png" alt="Compact kitchen mixer in white with modern design on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Kitchen mixer</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 100</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/484d52f5-8abe-43be-8f6d-e8ae79618510.png" alt="Electric blender with glass container on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Blenders</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 39</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3a170a63-4617-465e-be8c-4787bc5ddc2b.png" alt="Brown wooden small home appliance with simple design on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Home appliance</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/14fec488-48da-4321-8796-50d843087f17.png" alt="Coffee maker against white background, modern compact design" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Coffee maker</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consumer Electronics and Gadgets Section -->
+        <section class="col-span-12 bg-white rounded shadow p-6 mt-6">
+            <h4 class="font-semibold text-indigo-900 bg-indigo-100 px-3 py-1 inline-block rounded mb-3">Consumer electronics and gadgets</h4>
+            <button class="mb-4 bg-indigo-200 text-indigo-900 px-4 py-2 rounded font-semibold hover:bg-indigo-300 transition">Source now</button>
+            <div class="grid grid-cols-7 gap-4 text-gray-700 text-xs font-normal select-none">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c56b516f-85c8-4142-819a-752321a1edb1.png" alt="Modern smart watches on white background with black strap" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Smart watches</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6277f1c5-f299-4682-b291-95ae252d1e81.png" alt="Close-up of professional DSLR camera against white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Cameras</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 89</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d6c8cb6c-fc16-4f06-8ddc-744a577e3a1b.png" alt="High quality noise cancelling headphones on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Headphones</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 10</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e8ffa601-f0e5-4d6f-85ea-c42da5210b5e.png" alt="Trendy smart watches shown with black and silver straps on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Smart watches</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/06dae226-a109-47da-a030-243cdeecf2c3.png" alt="Gaming console controllers in black on clean white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Gaming set</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 35</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d488393b-6e50-4e40-9adb-e2bdc13dbdea.png" alt="Sleek modern laptops and PC on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Laptops & PC</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 340</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55dc1c6d-0b2d-453e-90a3-3c0ba8aa3e6b.png" alt="Smartphones with reflective screens on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Smartphones</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 19</p>
+                </div>
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bc07a5ef-21b5-4234-8ed0-b63ff41bca30.png" alt="Red electric kettle appliance on white background" class="mx-auto mb-2" onerror="this.style.display='none'" />
+                    <p>Electric kettle</p>
+                    <p class="text-xs font-semibold text-gray-600">From USD 240</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NEW SECTION: Requests to all suppliers + Recommended Items + Extra Services + Suppliers by Region + Newsletter + Footer -->
+
+    <section class="bg-gradient-to-r from-blue-600 to-blue-400 py-8">
+        <div class="max-w-screen-xl mx-auto px-4 flex flex-col lg:flex-row gap-8 items-center">
+            <div class="flex-1 text-white">
+                <h3 class="text-lg font-semibold mb-2">An easy way to send requests to all suppliers</h3>
+                <p class="mb-4 text-sm">Quick request, quotation, and customized supplier sourcing. Let us know detailed needs instantly.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
+                <h4 class="text-gray-900 font-bold text-base mb-4">Send quote to suppliers</h4>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm mb-1">What do you need?</label>
+                        <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 outline-none" placeholder="Type your needs" />
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm mb-1">Quantity</label>
+                        <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 outline-none" placeholder="Pieces" />
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white rounded px-4 py-2 font-semibold hover:bg-blue-700 transition">Quick Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-12">
+        <div class="max-w-screen-xl mx-auto px-4">
+            <h3 class="text-lg font-semibold mb-4 text-gray-900">Recommended items</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-8">
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\cloth\1.jpg" alt="Shirt" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$7.50</div>
+                    <div class="text-xs text-gray-600">Shirts</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="https://images-eu.ssl-images-amazon.com/images/I/814iogRTu5L.jpg" alt="Bag" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$23.00</div>
+                    <div class="text-xs text-gray-600">Handbags</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\cloth\3.jpg" alt="Jacket" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$17.20</div>
+                    <div class="text-xs text-gray-600">Jackets</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="data:image/webp;base64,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" alt="Tablet Bag" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$10.90</div>
+                    <div class="text-xs text-gray-600">Tablet Bags</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\cloth\5.jpg" alt="Backpack" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$29.90</div>
+                    <div class="text-xs text-gray-600">Backpacks</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\cloth\4.jpg" alt="Shorts" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$25.99</div>
+                    <div class="text-xs text-gray-600">Shorts</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\imges\Image\tech\5.jpg" alt="Headphones" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$19.30</div>
+                    <div class="text-xs text-gray-600">Headphones (per piece)</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="data:image/webp;base64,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" alt="Pot" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$12.00</div>
+                    <div class="text-xs text-gray-600">Pots</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 text-center shadow">
+                    <img src="https://th.bing.com/th/id/OIP.LP4FLpau6B6EzzxA47RTDQHaHa?w=204&h=204&c=7&r=0&o=5&pid=1.7" alt="Kettle" class="mx-auto mb-3 rounded" />
+                    <div class="text-gray-900 font-semibold mb-1">$19.00</div>
+                    <div class="text-xs text-gray-600">Kettles</div>
+                </div>
+            </div>
+            <h4 class="text-gray-900 font-semibold mb-4">Our extra services</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">
+                <div class="rounded overflow-hidden shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\assets\assets\Image\backgrounds\Mask group.png" alt="Source from industry" class="w-full h-20 object-cover" />
+                    <div class="px-2 py-2 text-xs font-semibold text-gray-700">Source from industry hubs</div>
+                </div>
+                <div class="rounded overflow-hidden shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\assets\assets\Image\backgrounds\Mask group (1).png" alt="Customize Products" class="w-full h-20 object-cover" />
+                    <div class="px-2 py-2 text-xs font-semibold text-gray-700">Customize your products</div>
+                </div>
+                <div class="rounded overflow-hidden shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\assets\assets\Image\backgrounds\image 106.png" alt="Fast dispatch" class="w-full h-20 object-cover" />
+                    <div class="px-2 py-2 text-xs font-semibold text-gray-700">Fast dispatch, quick delivery</div>
+                </div>
+                <div class="rounded overflow-hidden shadow">
+                    <img src="C:\Users\ZC\OneDrive\Desktop\design\assets\assets\Image\backgrounds\image 107.png" alt="Product inspection" class="w-full h-20 object-cover" />
+                    <div class="px-2 py-2 text-xs font-semibold text-gray-700">Product inspection services</div>
+                </div>
+
+            </div>
+            <h4 class="text-gray-900 font-semibold mb-4">Suppliers by region</h4>
+            <div class="flex flex-wrap gap-4 mb-10">
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/us.svg" alt="US Flag" class="w-5 h-3 object-cover rounded-sm"> United States
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/fr.svg" alt="France Flag" class="w-5 h-3 object-cover rounded-sm"> France
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/ca.svg" alt="Canada Flag" class="w-5 h-3 object-cover rounded-sm"> Canada
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/mx.svg" alt="Mexico Flag" class="w-5 h-3 object-cover rounded-sm"> Mexico
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/cl.svg" alt="Chile Flag" class="w-5 h-3 object-cover rounded-sm"> Chile
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/it.svg" alt="Italy Flag" class="w-5 h-3 object-cover rounded-sm"> Italy
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/es.svg" alt="Spain Flag" class="w-5 h-3 object-cover rounded-sm"> Spain
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/br.svg" alt="Brazil Flag" class="w-5 h-3 object-cover rounded-sm"> Brazil
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 border rounded-full text-xs text-gray-700 bg-gray-100">
+                    <img src="https://flagcdn.com/gb.svg" alt="UK Flag" class="w-5 h-3 object-cover rounded-sm"> Great Britain
+                </div>
+            </div>
+
+        </div>
+        <div class="bg-blue-100 rounded-lg py-6 mb-8 text-center">
+            <h5 class="font-semibold text-gray-900 mb-2">Subscribe on our newsletter</h5>
+            <p class="text-sm text-gray-700 mb-2">Get deals, news, and updates delivered to your inbox from around the world.</p>
+            <form class="max-w-md mx-auto flex gap-2 mt-2">
+                <input type="email" class="flex-1 px-3 py-2 rounded border border-gray-300 outline-none" placeholder="Your email..." />
+                <button class="bg-blue-600 text-white px-5 py-2 rounded font-semibold hover:bg-blue-700" type="submit">Subscribe</button>
+            </form>
+        </div>
+        <footer class="bg-gray-50 py-8 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8 px-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-3 text-blue-600 font-semibold text-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                        </svg>
+                        Brand
+                    </div>
+                    <div class="text-xs text-gray-500 mb-1">Get all items in one place, fast and easily.</div>
+                </div>
+                <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">About</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Contact us</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">About us</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Information</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Terms & Conditions</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Returns</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Help</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">FAQs</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Shipping</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Order status</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Get our app</div>
+                        <ul class="space-y-1">
+                            <li>
+                                <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                    <img src="data:image/webp;base64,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" class="w-6 h-6" alt="App store" /> App Store
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                    <img src="https://th.bing.com/th/id/OIP.oIIivuJqUck0kvnT4fN7FAHaD0?w=318&h=179&c=7&r=0&o=5&pid=1.7" class="w-6 h-6" alt="Google Play" /> Google Play
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        </div>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 🔄 Show Page Function (global inside DOMContentLoaded)
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active-page');
+                });
+                document.getElementById(`${pageId}-page`).classList.add('active-page');
+            }
+
+            // 🛒 Cart functionality
+            const cart = [];
+            let cartCount = 0;
+
+            function updateCartCount() {
+                cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+                document.querySelector('.cart-count').textContent = cartCount;
+            }
+
+            function updateCartDisplay() {
+                const cartItemsContainer = document.querySelector('.cart-items');
+            }
+
+            function updateCartTotals() {
+            }
+
+            updateCartCount();
+
+            // 🔗 Navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+
+            // 🛒 Add to cart
+            document.getElementById('add-to-cart')?.addEventListener('click', function () {
+                const productTitle = document.querySelector('.product-detail-title').textContent;
+                const productPrice = document.querySelector('.product-detail-price').textContent;
+                const quantity = parseInt(document.querySelector('.quantity-input').value);
+                const productImage = document.querySelector('.product-detail-image').src;
+
+                cart.push({ title: productTitle, price: productPrice, quantity, image: productImage });
+
+                updateCartCount();
+                showPage('cart');
+                updateCartDisplay();
+            });
+
+            // ➕➖ Quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const input = this.parentElement.querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+
+                    if (this.textContent === '+' && value < 10) input.value = value + 1;
+                    else if (this.textContent === '-' && value > 1) input.value = value - 1;
+
+                    if (this.closest('.cart-item')) updateCartTotals();
+                });
+            });
+
+            // ❌ Remove item from cart
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const itemIndex = Array.from(document.querySelectorAll('.cart-item')).indexOf(this.closest('.cart-item'));
+                    cart.splice(itemIndex, 1);
+                    updateCartCount();
+                    updateCartDisplay();
+                });
+            });
+
+            // 🛍️ Dynamic Product Fetch
+            const homeGrid = document.querySelector('#home-page .products-grid');
+            const productsGrid = document.querySelector('#products-page .products-grid');
+
+            fetch('http://localhost:5000/api/products')
+                .then(res => res.json())
+                .then(products => {
+                    homeGrid.innerHTML = '';
+                    productsGrid.innerHTML = '';
+
+                    products.forEach((product, index) => {
+                        const card = `
+                <div class="product-card">
+                  <img src="${product.image}" alt="${product.name}" class="product-image" />
+                  <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">$${product.price}</div>
+                    <p class="product-desc">${product.description}</p>
+                    <button class="btn nav-link" data-page="product-detail" data-id="${product._id}">View Details</button>
+                  </div>
+                </div>
+              `;
+                        if (index < 3) homeGrid.innerHTML += card;
+                        productsGrid.innerHTML += card;
+                    });
+
+                    setupDetailButtons();
+                });
+
+            // 🔎 View Details setup
+            function setupDetailButtons() {
+                document.querySelectorAll('.nav-link[data-page="product-detail"]').forEach(button => {
+                    button.addEventListener('click', e => {
+                        e.preventDefault();
+                        const productId = button.getAttribute('data-id');
+                        fetch(`http://localhost:5000/api/products/${productId}`)
+                            .then(res => res.json())
+                            .then(product => {
+                                document.querySelector('.product-detail-image').src = product.image;
+                                document.querySelector('.product-detail-title').textContent = product.name;
+                                document.querySelector('.product-detail-price').textContent = `$${product.price}`;
+                                document.querySelector('.product-detail-desc').textContent = product.description;
+                                showPage('product-detail');
+                            });
+                    });
+                });
+            }
+
+            // ✅ SHOW HOME PAGE ON LOAD
+            showPage('index.html');
+        });
+    </script>
+
+</body>
+</html>

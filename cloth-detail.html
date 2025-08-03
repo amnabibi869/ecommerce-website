@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Ecommerce UI - Listing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for categories */
+        .scrollbar-thin::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background-color: #a5b4fc;
+            border-radius: 3px;
+        }
+        /* Countdown timer style */
+        .countdown-box {
+            background: #4b5563;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 4px 8px;
+            border-radius: 0.375rem;
+            text-align: center;
+            min-width: 42px;
+        }
+        /* Highlight product description */
+        .highlight-desc {
+            border: 2px solid #ef4444;
+            border-radius: 4px;
+            padding: 2px 6px;
+            background: #fff0f0;
+            color: #b91c1c;
+            display: inline-block;
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <!-- Header -->
+    <header class="border-b border-gray-300">
+        <div class="max-w-screen-xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-blue-500 font-semibold text-lg cursor-pointer select-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                </svg>
+                Brand
+            </div>
+            <form action="listing.html" method="get" class="flex grow max-w-xl border border-blue-500 rounded overflow-hidden shadow-sm focus-within:shadow focus-within:ring-2 ring-blue-500">
+                <input type="text"
+                       placeholder="Search"
+                       class="grow px-3 py-2 font-medium text-gray-700 outline-none"
+                       aria-label="Search" />
+                <select class="border-l border-blue-500 bg-white text-gray-800 font-medium px-3 cursor-pointer outline-none"
+                        onchange="if(this.value) window.location.href=this.value;">
+                    <option value="">All category</option>
+                    <option value="electronics.html">Electronics</option>
+                    <option value="listing.html">Smart phones</option>
+                    <option value="sport.html">Clothes</option>
+                    <option value="mobile.html">Mobile accessory</option>
+                </select>
+
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white rounded-r px-4 font-semibold transition">
+                    Search
+                </button>
+            </form>
+            <nav class="flex space-x-7 text-gray-500 text-sm md:text-base">
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Photos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-16 7h16" /></svg>Photos
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h2" /></svg>Messages
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Orders">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" /></svg>Orders
+                </a>
+                <a href="cart.html" class="flex items-center hover:text-gray-900 transition-colors" aria-label="My Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="20" cy="21" r="1" /></svg>My Cart
+                </a>
+            </nav>
+        </div>
+        <nav class="max-w-screen-xl mx-auto px-4 flex items-center justify-between text-gray-700 text-sm font-medium">
+            <ul class="flex space-x-5 border-b border-gray-300 pb-2 overflow-x-auto scrollbar-thin">
+                <li><a href="index.html" class="hover:text-blue-600">All category</a></li>
+                <li><a href="#" class="hover:text-blue-600">Hot offers</a></li>
+                <li><a href="#" class="hover:text-blue-600">Gift boxes</a></li>
+                <li><a href="#" class="hover:text-blue-600">Projects</a></li>
+                <li><a href="#" class="hover:text-blue-600">Menu item</a></li>
+            </ul>
+
+            <div class="flex space-x-4 text-xs text-gray-600">
+                <select aria-label="Language" class="border border-gray-300 rounded px-2 py-1 cursor-pointer">
+                    <option selected>English, USD</option>
+                    <option>German, EUR</option>
+                    <option>French, EUR</option>
+                </select>
+
+                <button class="cursor-pointer flex items-center space-x-1">
+                    <span>Ship to</span>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79f1b9b3-0a67-4ac3-90de-1e7d6fdcd1b1.png" alt="Small German flag icon in shipping selector" class="w-5 h-3 object-contain rounded-sm" onerror="this.style.display='none'" />
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <body class="bg-white text-gray-800 font-sans">
+
+        <div class="max-w-7xl mx-auto px-6 py-6">
+
+            <!-- Breadcrumb -->
+            <nav class="text-sm text-gray-500 mb-6 select-none" aria-label="Breadcrumb">
+                <ol class="inline-flex space-x-2">
+                    <li>
+                        <a href="index.html" class="hover:underline">Home</a>
+                        <span>/</span>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:underline">Clothing</a>
+                        <span>/</span>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:underline">Mens wear</a>
+                        <span>/</span>
+                    </li>
+                    <li class="text-gray-700 font-semibold" aria-current="page">Summer clothing</li>
+                </ol>
+            </nav>
+
+            <!-- Main product section -->
+            <section class="grid grid-cols-1 md:grid-cols-[320px_minmax(500px,_1fr)_280px] gap-x-10 gap-y-8">
+                <!-- Left: Images -->
+                <div class="space-y-3">
+                    <div class="border rounded p-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/84d3e772-4e39-4b23-aa28-8a160e9b65c4.png" alt="Mens long sleeve light grey polo T-shirt cotton fabric with collar and buttons, front view on plain white background" class="w-full object-contain" />
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="thumb-button border-2 border-transparent rounded p-1 focus:outline-none focus:border-blue-600" aria-label="View grey T-shirt front" type="button">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e338b69-8b18-49a7-9290-0ada0100664b.png" alt="Thumbnail preview showing front view of grey T-shirt with collar and button placket" class="border-2 border-white rounded object-contain" />
+                        </button>
+                        <button class="thumb-button border-2 border-blue-600 rounded p-1 focus:outline-none" aria-label="View grey T-shirt back" type="button">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3da933da-4c2e-4187-a051-6acbc60a9a93.png" alt="Thumbnail preview showing back view of grey T-shirt with collar" class="border-2 border-blue-600 rounded object-contain" />
+                        </button>
+                        <button class="thumb-button border-2 border-transparent rounded p-1 focus:outline-none focus:border-blue-600" aria-label="View grey T-shirt folded" type="button">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a35f9d18-7334-4150-8430-a2d9e3313eb5.png" alt="Thumbnail preview showing grey T-shirt folded neatly with front view" class="border-2 border-white rounded object-contain" />
+                        </button>
+                        <button class="thumb-button border-2 border-transparent rounded p-1 focus:outline-none focus:border-blue-600" aria-label="View grey T-shirt close-up" type="button">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5bee0008-9446-4e8f-b61c-9d8c607b303d.png" alt="Thumbnail preview showing close-up detail of fabric and collar of grey T-shirt" class="border-2 border-white rounded object-contain" />
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center: Product details -->
+                <article>
+                    <!-- Stock status -->
+                    <p class="inline-flex items-center text-green-600 font-semibold mb-2">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" aria-label="In stock icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        In stock
+                    </p>
+
+                    <h1 class="text-2xl font-bold mb-2">Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle</h1>
+
+                    <div class="flex items-center space-x-2 mb-2 text-yellow-400" aria-label="Rating: 3.8 stars out of 5">
+                        <span class="flex space-x-0.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><title>Star filled</title><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.951c.3.922-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.785.57-1.838-.196-1.539-1.118l1.286-3.95a1 1 0 00-.364-1.118L2.035 9.377c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" /></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><title>Star filled</title><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.951c.3.922-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.785.57-1.838-.196-1.539-1.118l1.286-3.95a1 1 0 00-.364-1.118L2.035 9.377c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" /></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><title>Star filled</title><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.951c.3.922-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.785.57-1.838-.196-1.539-1.118l1.286-3.95a1 1 0 00-.364-1.118L2.035 9.377c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" /></svg>
+                            <svg class="w-5 h-5 fill-current text-gray-300" viewBox="0 0 20 20"><title>Star empty</title><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.951c.3.922-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.785.57-1.838-.196-1.539-1.118l1.286-3.95a1 1 0 00-.364-1.118L2.035 9.377c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" /></svg>
+                            <svg class="w-5 h-5 fill-current text-gray-300" viewBox="0 0 20 20"><title>Star empty</title><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.951c.3.922-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.785.57-1.838-.196-1.539-1.118l1.286-3.95a1 1 0 00-.364-1.118L2.035 9.377c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" /></svg>
+                        </span>
+                        <span class="text-gray-500 font-normal">(3.8)</span>
+                        <span class="text-gray-500 font-normal mx-2 border-l border-gray-300 pl-2">32 reviews</span>
+                        <span class="text-gray-500 font-normal mx-2 border-l border-gray-300 pl-2">15.4 sold</span>
+                    </div>
+
+                    <!-- Prices -->
+                    <div class="flex space-x-4 items-center mb-6">
+                        <span class="text-red-600 text-2xl font-extrabold">$98.00</span>
+                        <span class="text-gray-400 line-through font-semibold">$90.00</span>
+                        <span class="text-gray-400 line-through font-semibold">$78.00</span>
+                    </div>
+
+                    <!-- Price Note -->
+                    <p class="text-gray-600 mb-6 font-semibold">Price: <span class="font-normal">Negotiable</span></p>
+
+                    <!-- Product details table -->
+                    <dl class="grid grid-cols-2 gap-y-3 gap-x-8 max-w-md mb-8 text-gray-700">
+                        <dt class="font-semibold">Type:</dt>
+                        <dd>Classic shoes</dd>
+
+                        <dt class="font-semibold">Material:</dt>
+                        <dd>Plastic material</dd>
+
+                        <dt class="font-semibold">Design:</dt>
+                        <dd>Modern nice</dd>
+
+                        <dt class="font-semibold">Customization:</dt>
+                        <dd>Customized logo and design custom packages</dd>
+
+                        <dt class="font-semibold">Protection:</dt>
+                        <dd>Refund Policy</dd>
+
+                        <dt class="font-semibold">Warranty:</dt>
+                        <dd>2 years full warranty</dd>
+                    </dl>
+                </article>
+
+                <!-- Right: Supplier info -->
+                <aside class="space-y-6 rounded border border-gray-200 p-5 md:sticky top-6 self-start max-w-xs">
+                    <div class="flex items-center justify-between font-semibold text-white bg-indigo-600 px-3 py-1 rounded">
+                        <span class="text-lg">R</span>
+                        <span class="text-sm">Supplier</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-700 mb-1">Guangxi Trading LLC</h3>
+                        <div class="flex flex-col space-y-1 text-xs text-gray-500">
+                            <p class="flex items-center gap-1">
+                                <span>Generator, Radio</span>
+                            </p>
+                            <p class="flex items-center gap-1">
+                                <span>Verified Seller</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-4 h-4 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                            </p>
+                            <p class="flex items-center gap-1 underline hover:text-indigo-600 cursor-pointer">Worldwide shipping</p>
+                        </div>
+                    </div>
+                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 transition-colors text-white font-semibold py-2 rounded focus:outline-none focus:ring-2 focus:ring-indigo-400" aria-label="Send inquiry to supplier">
+                        Send inquiry
+                    </button>
+                    <a href="#" class="block text-center text-indigo-600 hover:underline font-semibold" aria-label="Visit seller's profile">Seller's profile</a>
+                    <button class="flex items-center space-x-1 text-gray-500 hover:text-indigo-600 save-later">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Save for later</span>
+                    </button>
+                </aside>
+            </section>
+
+            <!<!-- Tabs area -->
+            <section class="mt-12">
+                <!-- Tabs selectors -->
+                <div class="border-b border-gray-300 flex space-x-5 font-semibold select-none">
+                    <input type="radio" name="tabs" id="desc-tab" checked />
+                    <label for="desc-tab" class="pb-2">Description</label>
+
+                    <input type="radio" name="tabs" id="reviews-tab" />
+                    <label for="reviews-tab" class="pb-2">Reviews</label>
+
+                    <input type="radio" name="tabs" id="shipping-tab" />
+                    <label for="shipping-tab" class="pb-2">Shipping</label>
+
+                    <input type="radio" name="tabs" id="about-tab" />
+                    <label for="about-tab" class="pb-2">About seller</label>
+                </div>
+
+
+
+            <!-- Tab content -->
+            <div class="tab-content mt-4 max-w-4xl">
+                <div id="desc" class="custom-scrollbar max-h-48 overflow-y-auto">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                    </p>
+                    <p class="mt-2">
+                        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    </p>
+
+                    <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-gray-700">
+                        <div>
+                            <dt class="font-semibold">Model</dt>
+                            <dd>df8769867</dd>
+                        </div>
+                        <div>
+                            <dt class="font-semibold">Style</dt>
+                            <dd>Classic style</dd>
+                        </div>
+                        <div>
+                            <dt class="font-semibold">Certificate</dt>
+                            <dd>ISO-9001&2012</dd>
+                        </div>
+                        <div>
+                            <dt class="font-semibold">Size</dt>
+                            <dd>34mm x 40mm x 19mm</dd>
+                        </div>
+                        <div>
+                            <dt class="font-semibold">Memory</dt>
+                            <dd>3GB RAM</dd>
+                        </div>
+                    </dl>
+
+                    <ul class="list-disc list-inside mt-4 text-gray-600">
+                        <li>Some great feature name here</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur</li>
+                        <li>Duis aute irure dolor in reprehenderit</li>
+                        <li>Some great feature name here</li>
+                    </ul>
+                </div>
+
+                <div id="reviews" class="px-4 py-2 text-gray-600 hidden">
+                    <p>No reviews yet.</p>
+                </div>
+
+                <div id="shipping" class="px-4 py-2 text-gray-600 hidden">
+                    <p>Shipping details not provided.</p>
+                </div>
+
+                <div id="about" class="px-4 py-2 text-gray-600 hidden">
+                    <p>About seller information not available.</p>
+                </div>
+            </div>
+            </section>
+
+            <!-- Sidebar right: You may also like -->
+            <aside class="max-w-xs mt-10 space-y-6 md:absolute md:top-24 md:right-6 border border-gray-200 rounded p-4 bg-white">
+                <h2 class="font-bold mb-3 text-lg">You may like</h2>
+                <ul class="space-y-3 text-sm text-gray-700">
+                    <li class="flex items-center space-x-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9fed2be2-f560-409c-b8ed-45dfb05f30d5.png" alt="Small product image of Men Blazers Sets Elegant Formal" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'" />
+                        <div>
+                            <p>Men Blazers Sets Elegant Formal</p>
+                            <p class="text-gray-500">$700 - $99.50</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/73bd9271-96ea-4545-97ed-719479e08293.png" alt="Small product image of Men Shirt Sleeve Polo Contract" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'" />
+                        <div>
+                            <p>Men Shirt Sleeve Polo Contract</p>
+                            <p class="text-gray-500">$700 - $98.50</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d4b612b-4cb4-4d00-bdab-d07dbaec5c20.png" alt="Small product image of Apple Watch Series Space Gray" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'" />
+                        <div>
+                            <p>Apple Watch Series Space Gray</p>
+                            <p class="text-gray-500">$700 - $99.50</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a619726d-19a5-4f95-b8f7-7a4cb866a794.png" alt="Small product image of Basketball Crew Socks Long Stuff" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'" />
+                        <div>
+                            <p>Basketball Crew Socks Long Stuff</p>
+                            <p class="text-gray-500">$700 - $99.50</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c85ad777-2d5a-4582-888f-7eec6f50cee8.png" alt="Small product image of New Summer Men's casual T-Shirts" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'" />
+                        <div>
+                            <p>New Summer Men's casual T-Shirts</p>
+                            <p class="text-gray-500">$700 - $98.50</p>
+                        </div>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Related products gallery -->
+            <section class="mt-20 max-w-7xl mx-auto">
+                <h2 class="font-bold text-xl text-gray-800 mb-6">Related products</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d205f32c-5403-468f-a7da-9cddaee553ff.png" alt="Xiaomi Redmi 8 Original blue protective case displayed on white background" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79a367ee-b03c-4ab3-8991-460119d40525.png" alt="Xiaomi Redmi 8 Original black fitness smart watch with silicone strap" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7e972096-3867-48b9-8d3b-249e13aecb27.png" alt="Xiaomi Redmi 8 Original white over-ear headphones" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e1b8ae3-92a9-4b3e-b97a-434d08877d71.png" alt="Xiaomi Redmi 8 Original snug-fitting blue denim shorts folded" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15d96811-d6f1-463f-b478-7fb87b0e2fb4.png" alt="Xiaomi Redmi 8 Original slim black electric kettle" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+
+                    <div class="border rounded overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d76d3df-7caf-441b-9750-d439c7fb58e4.png" alt="Xiaomi Redmi 8 Original brown leather wallet with stitching detail" class="w-full object-cover" />
+                        <div class="p-3">
+                            <p class="font-semibold text-gray-700 text-sm">Xiaomi Redmi 8 Original</p>
+                            <p class="text-gray-500 text-xs">$32.00-$40.00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discount banner -->
+            <section class="mt-16 bg-blue-600 rounded p-6 text-white flex flex-col sm:flex-row sm:justify-between items-center">
+                <div class="mb-4 sm:mb-0 max-w-lg text-center sm:text-left">
+                    <p class="text-xl font-bold">Super discount on more than 100 USD</p>
+                    <p class="opacity-80 mt-1">Have you ever finally just write dummy text?</p>
+                </div>
+                <button class="bg-white text-blue-600 font-bold px-6 py-3 rounded hover:bg-gray-100 transition-colors focus:outline-none focus:ring focus:ring-blue-300">
+                    Shop now
+                </button>
+            </section>
+
+        </div>
+        <!-- Footer -->
+        <footer class="bg-gray-50 py-8 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8 px-4 max-w-screen-xl mx-auto">
+                <div>
+                    <div class="flex items-center gap-2 mb-3 text-blue-600 font-semibold text-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                        </svg>
+                        Brand
+                    </div>
+                    <div class="text-xs text-gray-500 mb-1">Get all items in one place, fast and easily.</div>
+                </div>
+                <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">About</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Contact us</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">About us</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Information</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Terms & Conditions</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Returns</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Help</div>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">FAQs</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Shipping</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-blue-600">Order status</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900 mb-2">Get our app</div>
+                        <ul class="space-y-1">
+                            <li>
+                                <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                    <img src="data:image/webp;base64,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" class="w-6 h-6" alt="App store" /> App Store
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                    <img src="https://th.bing.com/th/id/OIP.oIIivuJqUck0kvnT4fN7FAHaD0?w=318&h=179&c=7&r=0&o=5&pid=1.7" class="w-6 h-6" alt="Google Play" /> Google Play
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
+
+   

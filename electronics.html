@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Ecommerce UI - Listing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for categories */
+        .scrollbar-thin::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background-color: #a5b4fc;
+            border-radius: 3px;
+        }
+        /* Countdown timer style */
+        .countdown-box {
+            background: #4b5563;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 4px 8px;
+            border-radius: 0.375rem;
+            text-align: center;
+            min-width: 42px;
+        }
+        /* Highlight product description */
+        .highlight-desc {
+            border: 2px solid #ef4444;
+            border-radius: 4px;
+            padding: 2px 6px;
+            background: #fff0f0;
+            color: #b91c1c;
+            display: inline-block;
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <!-- Header -->
+    <header class="border-b border-gray-300">
+        <div class="max-w-screen-xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-blue-500 font-semibold text-lg cursor-pointer select-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                </svg>
+                Brand
+            </div>
+            <form action="listing.html" method="get" class="flex grow max-w-xl border border-blue-500 rounded overflow-hidden shadow-sm focus-within:shadow focus-within:ring-2 ring-blue-500">
+                <input type="text"
+                       placeholder="Search"
+                       class="grow px-3 py-2 font-medium text-gray-700 outline-none"
+                       aria-label="Search" />
+                <select class="border-l border-blue-500 bg-white text-gray-800 font-medium px-3 cursor-pointer outline-none"
+                        onchange="if(this.value) window.location.href=this.value;">
+                    <option value="">All category</option>
+                    <option value="electronics.html">Electronics</option>
+                    <option value="listing.html">Smart phones</option>
+                    <option value="cloth.html">Clothes</option>
+                    <option value="mobile.html">Mobile accessory</option>
+                </select>
+
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white rounded-r px-4 font-semibold transition">
+                    Search
+                </button>
+            </form>
+            <nav class="flex space-x-7 text-gray-500 text-sm md:text-base">
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Photos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-16 7h16" /></svg>Photos
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h2" /></svg>Messages
+                </a>
+                <a href="#" class="flex items-center hover:text-gray-900 transition-colors" aria-label="Orders">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" /></svg>Orders
+                </a>
+                <a href="cart.html" class="flex items-center hover:text-gray-900 transition-colors" aria-label="My Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="7" cy="21" r="1" /><circle cx="20" cy="21" r="1" /></svg>My Cart
+                </a>
+            </nav>
+        </div>
+        <nav class="max-w-screen-xl mx-auto px-4 flex items-center justify-between text-gray-700 text-sm font-medium">
+            <ul class="flex space-x-5 border-b border-gray-300 pb-2 overflow-x-auto scrollbar-thin">
+                <li><a href="index.html" class="hover:text-blue-600">All category</a></li>
+                <li><a href="#" class="hover:text-blue-600">Hot offers</a></li>
+                <li><a href="#" class="hover:text-blue-600">Gift boxes</a></li>
+                <li><a href="#" class="hover:text-blue-600">Projects</a></li>
+                <li><a href="#" class="hover:text-blue-600">Menu item</a></li>
+            </ul>
+
+            <div class="flex space-x-4 text-xs text-gray-600">
+                <select aria-label="Language" class="border border-gray-300 rounded px-2 py-1 cursor-pointer">
+                    <option selected>English, USD</option>
+                    <option>German, EUR</option>
+                    <option>French, EUR</option>
+                </select>
+
+                <button class="cursor-pointer flex items-center space-x-1">
+                    <span>Ship to</span>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79f1b9b3-0a67-4ac3-90de-1e7d6fdcd1b1.png" alt="Small German flag icon in shipping selector" class="w-5 h-3 object-contain rounded-sm" onerror="this.style.display='none'" />
+                </button>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 mt-6 flex gap-8">
+        <!-- Sidebar filters -->
+        <aside class="w-72 bg-white rounded shadow-md p-5 sticky top-20 self-start h-fit">
+            <h2 class="text-xl font-semibold mb-4">Category</h2>
+            <p class="mb-3 text-sm text-gray-500">(2,971 items in electronics)</p>
+            <div class="mb-5">
+                <input type="text" placeholder="Search category" class="w-full rounded border border-gray-300 px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+                <h3 class="font-semibold mb-2">Categories</h3>
+                <ul class="space-y-1 text-gray-700 text-sm">
+                    <li>
+                        <label class="inline-flex items-center">
+                            <a href="mobile.html" class="flex items-center">
+                                <input type="checkbox" class="mr-2" />
+                                Mobile accessories
+                            </a>
+                        </label>
+                    </li>
+
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Electronics</label></li>
+                    <li>
+                        <label class="inline-flex items-center">
+                            <a href="listing.html" class="flex items-center">
+                                <input type="checkbox" class="mr-2" />
+                                Smartphones
+                            </a>
+                        </label>
+                    </li>
+
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Modern tech</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />See all</label></li>
+                </ul>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-semibold mb-2">Brands</h3>
+                <ul class="space-y-1 text-gray-700 text-sm">
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Samsung</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Apple</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Huawei</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Pineco</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Leovo</label></li>
+                </ul>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-semibold mb-2">Features</h3>
+                <ul class="space-y-1 text-gray-700 text-sm">
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Materials</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Plastic cover</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Metal cover</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Screen protector</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />Large battery</label></li>
+                    <li><label class="inline-flex items-center"><input type="checkbox" class="mr-2" />5G</label></li>
+                </ul>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-semibold mb-2">Price range</h3>
+                <div class="flex space-x-2 text-sm text-gray-700 mb-2">
+                    <input type="number" placeholder="Min" class="w-20 rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                    <input type="number" placeholder="Max" class="w-20 rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+                <button class="w-full bg-blue-600 text-white py-1 rounded text-sm hover:bg-blue-700">Apply</button>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-semibold mb-2">Condition</h3>
+                <ul class="space-y-1 text-gray-700 text-sm">
+                    <li><label class="inline-flex items-center"><input type="radio" name="condition" class="mr-2" />Any</label></li>
+                    <li><label class="inline-flex items-center"><input type="radio" name="condition" class="mr-2" />Refurbished</label></li>
+                    <li><label class="inline-flex items-center"><input type="radio" name="condition" class="mr-2" />Brand new</label></li>
+                    <li><label class="inline-flex items-center"><input type="radio" name="condition" class="mr-2" />Old device</label></li>
+                </ul>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-semibold mb-2">Ratings</h3>
+                <ul class="space-y-1 text-gray-700 text-sm">
+                    <li>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" class="mr-2" />
+                            <span class="flex items-center space-x-0.5">
+                                <span>★★★★★</span><span class="ml-1 text-xs">(500+)</span>
+                            </span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" class="mr-2" />
+                            <span class="flex items-center space-x-0.5">
+                                <span>★★★★☆</span><span class="ml-1 text-xs">(200+)</span>
+                            </span>
+                        </label>
+                    </li>
+                    <li>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" class="mr-2" />
+                            <span class="flex items-center space-x-0.5">
+                                <span>★★★☆☆</span><span class="ml-1 text-xs">(50+)</span>
+                            </span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product List -->
+        <section class="flex-1 bg-white rounded shadow-md p-6">
+            <div class="flex justify-between mb-6">
+                <h1 class="text-2xl font-semibold">Electronics</h1>
+                <div class="flex space-x-2 items-center text-sm text-gray-600">
+                    <span>Sorted by:</span>
+                    <select class="rounded border border-gray-300 py-1 px-2 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option>Popularity</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <ul class="space-y-6">
+                <!-- Product Item -->
+                <li class="flex space-x-6 border-b border-gray-200 pb-5">
+                    <div class="w-36 flex-shrink-0 rounded overflow-hidden bg-gray-100 border border-gray-300 relative" style="aspect-ratio: 1 / 1;">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ab8862a-b5b4-4ba5-a928-3f430123b20c.png"
+                             alt="Red Canon EOS R5 mirrorless camera box with lens on clean white background"
+                             class="object-cover w-full h-full"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15c23bb5-26cb-4540-95e2-814ee86e24e2.png'" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer">Canon EOS R5 Camera 45MP, Black 15-50mm</h3>
+                            <p class="mt-1 text-gray-900 font-bold text-lg">$2500.00</p>
+                            <p class="mt-1 text-green-600 font-semibold">Free Shipping</p>
+                            <p class="mt-2 text-gray-600 text-sm">Learn the world of photography and videography with this powerful Canon mirrorless camera, equipped with 45 megapixels sensor and advanced stabilization technology.</p>
+                            <a href="#" class="text-blue-600 text-sm mt-1 inline-block hover:underline">View details</a>
+                        </div>
+                        <div class="mt-3 flex items-center space-x-4">
+                            <div class="flex items-center space-x-1 text-yellow-500 text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.448a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.367-2.449a1 1 0 00-1.176 0l-3.367 2.449c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.365-1.118L2.287 9.393c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.966z" /></svg>
+                                <span>4.9</span>
+                                <span class="text-gray-400">| 154 orders</span>
+                            </div>
+                            <button aria-label="Add to wishlist" title="Add to wishlist" class="text-gray-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 011.818-1.818 4.5 4.5 0 016.562 6.562L12 14.5l-5.244-5.244a4.5 4.5 0 010-6.562z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Product Item -->
+                <li class="flex space-x-6 border-b border-gray-200 pb-5">
+                    <div class="w-36 flex-shrink-0 rounded overflow-hidden bg-gray-100 border border-gray-300 relative" style="aspect-ratio: 1 / 1;">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/adcf488f-f518-44c0-a214-d957a08c2154.png"
+                             alt="Blue GoPro HERO10 4K action camera box on clean white background"
+                             class="object-cover w-full h-full"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://placehold.co/144x144?text=Image+not+found'" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer">GoPro HERO10 4K Action Camera - Black</h3>
+                            <p class="mt-1 text-gray-900 font-bold text-lg">$399.00</p>
+                            <p class="mt-1 text-green-600 font-semibold">Free Shipping</p>
+                            <p class="mt-2 text-gray-600 text-sm">Ultra compact and rugged camera, ideal to record extreme activities outdoors with 5.3K video capture and 23MP photos.</p>
+                            <a href="#" class="text-blue-600 text-sm mt-1 inline-block hover:underline">View details</a>
+                        </div>
+                        <div class="mt-3 flex items-center space-x-4">
+                            <div class="flex items-center space-x-1 text-yellow-500 text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.448a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.367-2.449a1 1 0 00-1.176 0l-3.367 2.449c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.365-1.118L2.287 9.393c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.966z" /></svg>
+                                <span>4.8</span>
+                                <span class="text-gray-400">| 198 orders</span>
+                            </div>
+                            <button aria-label="Add to wishlist" title="Add to wishlist" class="text-gray-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 011.818-1.818 4.5 4.5 0 016.562 6.562L12 14.5l-5.244-5.244a4.5 4.5 0 010-6.562z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Product Item -->
+                <li class="flex space-x-6 border-b border-gray-200 pb-5">
+                    <div class="w-36 flex-shrink-0 rounded overflow-hidden bg-gray-100 border border-gray-300 relative" style="aspect-ratio: 1 / 1;">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c213799e-bad0-4a84-837f-24256469b926.png"
+                             alt="Dark teal smartphone with large screen standing on white background"
+                             class="object-cover w-full h-full"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://placehold.co/144x144?text=Image+not+found'" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer">Smartphone X4 256GB, Emerald Green</h3>
+                            <p class="mt-1 text-gray-900 font-bold text-lg">$999.00</p>
+                            <p class="mt-1 text-green-600 font-semibold">Free Shipping</p>
+                            <p class="mt-2 text-gray-600 text-sm">Cutting-edge smartphone with 6.8-inch AMOLED display, 12GB RAM, and 108MP camera system, perfect for multimedia enthusiasts.</p>
+                            <a href="#" class="text-blue-600 text-sm mt-1 inline-block hover:underline">View details</a>
+                        </div>
+                        <div class="mt-3 flex items-center space-x-4">
+                            <div class="flex items-center space-x-1 text-yellow-500 text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.448a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.367-2.449a1 1 0 00-1.176 0l-3.367 2.449c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.365-1.118L2.287 9.393c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.966z" /></svg>
+                                <span>4.7</span>
+                                <span class="text-gray-400">| 134 orders</span>
+                            </div>
+                            <button aria-label="Add to wishlist" title="Add to wishlist" class="text-gray-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 011.818-1.818 4.5 4.5 0 016.562 6.562L12 14.5l-5.244-5.244a4.5 4.5 0 010-6.562z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Product Item -->
+                <li class="flex space-x-6 border-b border-gray-200 pb-5">
+                    <div class="w-36 flex-shrink-0 rounded overflow-hidden bg-gray-100 border border-gray-300 relative" style="aspect-ratio: 1 / 1;">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9618685a-2c14-46df-8c28-82dda3114d31.png"
+                             alt="Orange laptop computer with backlit keyboard on white background"
+                             class="object-cover w-full h-full"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://placehold.co/144x144?text=Image+not+found'" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer">Laptop Slate 15.6 inch, Intel i7, 16GB RAM</h3>
+                            <p class="mt-1 text-gray-900 font-bold text-lg">$1300.00</p>
+                            <p class="mt-1 text-green-600 font-semibold">Free Shipping</p>
+                            <p class="mt-2 text-gray-600 text-sm">High-performance laptop with 15.6-inch display, Intel i7 processor, 16GB RAM, and 512GB SSD. Ideal for creatives and professionals.</p>
+                            <a href="#" class="text-blue-600 text-sm mt-1 inline-block hover:underline">View details</a>
+                        </div>
+                        <div class="mt-3 flex items-center space-x-4">
+                            <div class="flex items-center space-x-1 text-yellow-500 text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.448a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.367-2.449a1 1 0 00-1.176 0l-3.367 2.449c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.365-1.118L2.287 9.393c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.966z" /></svg>
+                                <span>4.8</span>
+                                <span class="text-gray-400">| 175 orders</span>
+                            </div>
+                            <button aria-label="Add to wishlist" title="Add to wishlist" class="text-gray-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 011.818-1.818 4.5 4.5 0 016.562 6.562L12 14.5l-5.244-5.244a4.5 4.5 0 010-6.562z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Product Item -->
+                <li class="flex space-x-6 border-b border-gray-200 pb-5">
+                    <div class="w-36 flex-shrink-0 rounded overflow-hidden bg-gray-100 border border-gray-300 relative" style="aspect-ratio: 1 / 1;">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/68f4d9a4-86bc-465f-b9ae-0069095525ed.png"
+                             alt="Black smartwatch with rounded face on white background"
+                             class="object-cover w-full h-full"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://placehold.co/144x144?text=Image+not+found'" />
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer">Smartwatch Z3 Active Camera - Black</h3>
+                            <p class="mt-1 text-gray-900 font-bold text-lg">$320.00</p>
+                            <p class="mt-1 text-green-600 font-semibold">Free Shipping</p>
+                            <p class="mt-2 text-gray-600 text-sm">Fitness and health tracking smartwatch with HD camera, heart rate monitor, and customizable watch faces for every occasion.</p>
+                            <a href="#" class="text-blue-600 text-sm mt-1 inline-block hover:underline">View details</a>
+                        </div>
+                        <div class="mt-3 flex items-center space-x-4">
+                            <div class="flex items-center space-x-1 text-yellow-500 text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.448a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.367-2.449a1 1 0 00-1.176 0l-3.367 2.449c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.365-1.118L2.287 9.393c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.966z" /></svg>
+                                <span>4.5</span>
+                                <span class="text-gray-400">| 45 orders</span>
+                            </div>
+                            <button aria-label="Add to wishlist" title="Add to wishlist" class="text-gray-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 011.818-1.818 4.5 4.5 0 016.562 6.562L12 14.5l-5.244-5.244a4.5 4.5 0 010-6.562z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="bg-white border border-gray-300 rounded-md p-4 flex space-x-4">
+                    <div class="w-28 flex-shrink-0">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fa33a76e-b650-4d43-9187-9bacd6453923.png" alt="Portable Bluetooth speaker in blue color with compact, cylindrical design" class="rounded-md object-cover w-full h-full" onerror="this.onerror=null;this.src='https://placehold.co/200x200?text=Image+Not+Available';" />
+                    </div>
+                    <div class="flex flex-col flex-grow">
+                        <h3 class="text-lg font-semibold text-blue-600 hover:underline cursor-pointer mb-1">JBL Flip 5 Portable Bluetooth Speaker - Blue</h3>
+                        <div class="text-xl font-bold text-gray-900 mb-1">$120.00</div>
+                        <div class="flex items-center space-x-2 text-yellow-500 text-sm mb-2" aria-label="5 star rating">
+                            <span>★★★★★</span>
+                            <span class="text-gray-600">(342 orders)</span>
+                            <span class="text-green-600">Free Shipping</span>
+                        </div>
+                        <p class="text-gray-700 text-sm mb-2">
+                            Waterproof portable wireless speaker with high-quality sound and durable battery.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm font-semibold">View details</a>
+                    </div>
+                    <button class="self-start text-gray-400 hover:text-red-500 ml-auto" aria-label="Add to wishlist">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg>
+                    </button>
+                </li>
+
+            </ul>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center mt-8 text-gray-600 text-sm">
+                <span>Showing 1-7 of 7 products</span>
+                <nav aria-label="Pagination" class="space-x-1">
+                    <button disabled class="px-3 py-1 bg-gray-200 rounded-l-md cursor-not-allowed">Previous</button>
+                    <button class="px-3 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded-r-md">Next</button>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <!-- Newsletter Section -->
+    <div class="bg-blue-100 rounded-lg py-6 mb-8 text-center max-w-screen-xl mx-auto">
+        <h5 class="font-semibold text-gray-900 mb-2">Subscribe on our newsletter</h5>
+        <p class="text-sm text-gray-700 mb-2">Get deals, news, and updates delivered to your inbox from around the world.</p>
+        <form class="max-w-md mx-auto flex gap-2 mt-2">
+            <input type="email" class="flex-1 px-3 py-2 rounded border border-gray-300 outline-none" placeholder="Your email..." />
+            <button class="bg-blue-600 text-white px-5 py-2 rounded font-semibold hover:bg-blue-700" type="submit">Subscribe</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-8 border-t border-gray-200">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8 px-4 max-w-screen-xl mx-auto">
+            <div>
+                <div class="flex items-center gap-2 mb-3 text-blue-600 font-semibold text-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.6a2 2 0 01-2-2V8a2 2 0 012-2h4.4m4 10h5.4a2 2 0 002-2v-4a2 2 0 00-2-2h-4.4M14 10V6m0 14v-4" />
+                    </svg>
+                    Brand
+                </div>
+                <div class="text-xs text-gray-500 mb-1">Get all items in one place, fast and easily.</div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+                <div>
+                    <div class="font-semibold text-gray-900 mb-2">About</div>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Contact us</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">About us</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-900 mb-2">Information</div>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-900 mb-2">Help</div>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">FAQs</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Shipping</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-600">Order status</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-900 mb-2">Get our app</div>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                <img src="data:image/webp;base64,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" class="w-6 h-6" alt="App store" /> App Store
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+                                <img src="https://th.bing.com/th/id/OIP.oIIivuJqUck0kvnT4fN7FAHaD0?w=318&h=179&c=7&r=0&o=5&pid=1.7" class="w-6 h-6" alt="Google Play" /> Google Play
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
